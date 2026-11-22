@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block titulo %}Calidashboard{% endblock %} · Calidashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
   {% block head%} {% endblock %}
 </head>
 <body>
   <header class="barra">
-    <div class="marca">💧 Calidashboard <span>Agua producto</span></div>
+    <div class="marca">💧 Agua las perlitas <span>Electropura</span></div>
     <nav>
       <a href="{{ url_for('listar_lecturas') }}">Lecturas</a>
       <a href="{{ url_for('ver_alertas') }}">Alertas</a>
@@ -18,7 +21,7 @@
       {% if usuario_actual and usuario_actual.rol == 'admin' %}
         <a href="{{ url_for('listar_usuarios') }}">Usuarios</a>
       {% endif %}
-      
+
       {% if usuario_actual and usuario_actual.rol in ['admin', 'supervisor'] %}
         <a href="{{ url_for('listar_pendientes') }}">Pendientes</a>
         <a href="{{ url_for('listar_rechazadas') }}">Rechazadas</a>
@@ -40,10 +43,10 @@
         <div class="mensaje {{ categoria }}">{{ texto }}</div>
       {% endfor %}
     {% endwith %}
-    
+
     {% block contenido %}{% endblock %}
   </main>
 
-  <footer>Sistema de práctica · Semana 8 · Fundamentos de Programación</footer>
+  <footer>Electropura Las Perlitas · Calidashboard · Sistema de práctica</footer>
 </body>
 </html>

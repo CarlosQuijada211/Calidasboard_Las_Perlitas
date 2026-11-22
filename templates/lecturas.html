@@ -1,10 +1,6 @@
 {% extends "base.html" %}
 {% block titulo %}{{ titulo }}{% endblock %}
 
-{% block head %} 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-{% endblock %}
-
 {% block contenido %}
 {% set es_admin = usuario_actual.rol == 'admin' %}
 {% set es_supervisor_o_admin = usuario_actual.rol in ['admin', 'supervisor'] %}
@@ -25,7 +21,6 @@
 
   <button id="filtrar-boton" form="filtrar" type="submit">Buscar</button>
 </form>
-<br>
 
 {% if lecturas %}
 <div class="tabla-scroll">
@@ -43,8 +38,8 @@
     <th>Sello</th>
     <th>Técnico</th>
     <th>Estado</th>
-    <th style="min-width: 230px;">Aprobación</th>
-    <th style="min-width: 220px;">Observaciones</th>
+    <th class="col-aprobacion">Aprobación</th>
+    <th class="col-observaciones">Observaciones</th>
     <th>Editar</th>
     {% if es_admin %}<th>Eliminar</th>{% endif %}
   </tr>
@@ -65,37 +60,37 @@
       {% if l.cumple() %}<span class="etiqueta ok">Cumple</span>
       {% else %}<span class="etiqueta no">No cumple</span>{% endif %}
     </td>
-    
+
     <!-- Columna de Aprobación -->
-    <td style="white-space: normal; word-break: break-word; vertical-align: middle;">
-      <div style="margin-bottom: 4px;">
+    <td class="col-texto">
+      <div>
         <span class="etiqueta {{ l.estado }}">{{ l.estado|capitalize }}</span>
       </div>
-      
+
       {% if l.estado == 'rechazada' and l.motivo_rechazo %}
-        <div class="nota" style="margin-top: 4px;"><strong>Motivo:</strong> {{ l.motivo_rechazo }}</div>
+        <div class="nota motivo-rechazo"><strong>Motivo:</strong> {{ l.motivo_rechazo }}</div>
       {% endif %}
 
       {% if l.estado == 'pendiente' and es_supervisor_o_admin %}
-        <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+        <div class="aprob-acciones">
           <!-- Botón Aprobar -->
           <form method="post" action="{{ url_for('aprobar_lectura', id=l.id) }}">
-            <button type="submit" style="background: #00705c; width: 100%;">Aprobar</button>
+            <button type="submit" class="btn-aprobar">Aprobar</button>
           </form>
           <!-- Formulario Rechazar con motivo -->
-          <form method="post" action="{{ url_for('rechazar_lectura', id=l.id) }}" style="display: flex; gap: 4px; flex-direction: column;">
-            <input type="text" name="motivo_rechazo" placeholder="Motivo de rechazo..." required style="padding: 5px; font-size: 12px; border: 1.5px solid #ccd3df; border-radius: 6px; width: 100%;">
-            <button type="submit" style="background: #E5484D; width: 100%;">Rechazar</button>
+          <form method="post" action="{{ url_for('rechazar_lectura', id=l.id) }}">
+            <input type="text" name="motivo_rechazo" class="input-motivo" placeholder="Motivo de rechazo..." required>
+            <button type="submit" class="btn-rechazar">Rechazar</button>
           </form>
         </div>
       {% endif %}
     </td>
 
     <!-- Columna de Observaciones -->
-    <td style="white-space: normal; vertical-align: middle;">
+    <td class="col-texto">
       {% if puede_editar(l) %}
       <form id="observaciones-{{ l.id }}" method="post" action="{{ url_for('observar', id=l.id) }}" class="form-linea">
-        <input name="observaciones" value="{{ l.observaciones or '' }}" placeholder="Acción tomada..." style="width: 100%;">
+        <input name="observaciones" value="{{ l.observaciones or '' }}" placeholder="Acción tomada...">
         <button>Guardar</button>
       </form>
       {% else %}
@@ -104,9 +99,9 @@
     </td>
 
     <!-- Columna de Editar -->
-    <td style="vertical-align: middle;">
+    <td>
       {% if puede_editar(l) %}
-        <a href="{{ url_for('editar', id=l.id) }}" style="display: inline-block; padding: 5px 10px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-size: 12px;">Editar</a>
+        <a href="{{ url_for('editar', id=l.id) }}" class="btn-editar">Editar</a>
       {% else %}
         —
       {% endif %}
@@ -114,7 +109,7 @@
 
     <!-- Columna de Eliminar (Solo Admin) -->
     {% if es_admin %}
-    <td style="vertical-align: middle;">
+    <td>
       <form id="eliminar-{{ l.id }}" method="post" action="{{ url_for('borrar', id=l.id) }}" class="form-linea">
         <button form="eliminar-{{ l.id }}" class="eliminar" type="submit" onclick="return confirm('¿Estás seguro de que deseas eliminar esta lectura?');">
           Eliminar

@@ -1,13 +1,14 @@
-/* Estilos solo del dashboard. Todo va dentro de .dash para no chocar con estilos.css */
+/* Estilos solo del dashboard. Todo va dentro de .dash para no chocar con estilos.css.
+   Usa las variables de color definidas en :root de estilos.css. */
 .dash {
-  --azul: #1166ff;
-  --muted: #6b7280;
-  --line: #e5e9f2;
-  --ok: #0a8f63;
+  --azul: var(--primary);
+  --muted: #5d6b7e;
+  --line: #e2e8f0;
+  --ok: #0f9d77;
   --ok-bg: #dcf7ee;
   --bad: #e5484d;
-  --bad-bg: #fde4e5;
-  --gris-bg: #eef0f6;
+  --bad-bg: #fdecec;
+  --gris-bg: #eef2f7;
 }
 
 .dash h1 {
@@ -16,54 +17,77 @@
 
 .dash-sub {
   color: var(--muted);
-  margin: 0 0 20px;
+  margin: 0 0 22px;
 }
 
 .dash-card {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 16px 18px;
-  box-shadow: 0 1px 2px rgba(17, 24, 39, .04);
+  padding: 18px 20px;
+  box-shadow: 0 1px 2px rgba(15, 31, 51, .05), 0 4px 14px rgba(15, 31, 51, .05);
 }
 
 .dash-card h2 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: .95rem;
+  color: var(--deep);
 }
 
 .dash-card h2 small {
-  font-weight: normal;
+  font-weight: 400;
   color: var(--muted);
 }
 
+/* KPIs */
 .dash-kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 16px;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dash-kpi {
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-kpi::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--primary), var(--aqua));
 }
 
 .dash-kpi span {
-  font-size: .8rem;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
   color: var(--muted);
 }
 
 .dash-kpi strong {
   display: block;
-  font-size: 2rem;
-  margin: 4px 0 2px;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--deep);
+  margin: 6px 0 2px;
 }
 
 .dash-kpi small {
   font-size: .78rem;
-  color: #9aa3b5;
+  color: #7b8798;
 }
 
 .dash-fila {
   display: grid;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 18px;
+  margin-bottom: 18px;
 }
 
 .dash-graficas {
@@ -79,6 +103,7 @@
   height: 290px;
 }
 
+/* Tablas del dashboard */
 .dash-tabla {
   width: 100%;
   border-collapse: collapse;
@@ -86,11 +111,11 @@
 }
 
 .dash-tabla thead th {
-  background: var(--azul);
-  color: #fff;
+  background: #eaf3fa;
+  color: var(--deep);
   text-align: left;
   padding: 10px 12px;
-  font-size: .85rem;
+  font-size: .72rem;
 }
 
 .dash-tabla thead th:first-child {
@@ -104,23 +129,25 @@
 .dash-tabla tbody td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
+  white-space: normal;
 }
 
 .dash-tabla tbody tr:last-child td {
   border-bottom: 0;
 }
 
+/* Etiquetas */
 .dash-pill {
   display: inline-block;
   padding: 3px 10px;
   border-radius: 999px;
   font-size: .75rem;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .dash-pill.Liberado {
   background: var(--ok-bg);
-  color: var(--ok);
+  color: #0a7a5c;
 }
 
 .dash-pill.Retenido {
@@ -145,21 +172,37 @@
   padding: 26px 0;
 }
 
+.dash-vacio a,
 .dash-vertodas {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: .85rem;
-  color: var(--azul);
+  color: var(--primary-dark);
+  font-weight: 600;
   text-decoration: none;
 }
 
-@media (max-width:900px) {
+.dash-vacio a:hover,
+.dash-vertodas:hover {
+  text-decoration: underline;
+}
+
+.dash-vertodas {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: .85rem;
+}
+
+@media (max-width: 900px) {
   .dash-kpis {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .dash-graficas,
   .dash-tablas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-kpis {
     grid-template-columns: 1fr;
   }
 }

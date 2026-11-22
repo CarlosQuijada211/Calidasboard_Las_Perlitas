@@ -132,9 +132,11 @@
   const _datos = JSON.parse(document.getElementById('datos-dashboard').textContent);
   const G = _datos.graficas;
   const L = _datos.limites;
-  const AZUL = '#1166ff', OK = '#00a884', BAD = '#e84a50', LIMITE = '#a9b0c9';
+  const AZUL = '#0284c7', OK = '#0f9d77', BAD = '#e5484d', LIMITE = '#94a3b8';
 
   Chart.defaults.maintainAspectRatio = false;
+  Chart.defaults.font.family = '"Inter", "Segoe UI", system-ui, Arial, sans-serif';
+  Chart.defaults.color = '#5d6b7e';
 
   // pH por lectura: puntos rojos fuera de rango + líneas de límite
   const phVals = G.ph.valores;
